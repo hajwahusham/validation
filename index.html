@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background: antiquewhite;
+        font-family: cursive;
+      }
+      input {
+        padding: 5px;
+        border: 2px solid #5c2a2a;
+      }
+      .error {
+        border: 2px solid red;
+      }
+      label {
+        color: #1c0202;
+      }
+    </style>
+  </head>
+  <body style="background-color: antiquewhite; text-align: center">
+    <form name="form" onsubmit="return valform();">
+      <fieldset>
+        <legend>LOGIN</legend>
+        <label>enter first name:</label><br />
+        <input type="text" name="fname" /><br />
+        <label>enter last name:</label><br />
+        <input type="text" name="lname" /><br />
+        <label>enter your age:</label><br />
+        <input type="number" name="age" min="18" /><br />
+        <label>enter username:</label><br />
+        <input type="text" name="user" /><br />
+        <label>enter password:</label><br />
+        <input type="password" minlength="8" name="password" /><br />
+        <br />
+        <input type="submit" value="login" />
+      </fieldset>
+    </form>
+
+    <script>
+      function valform() {
+        var fnameInput = document.forms["form"]["fname"];
+        var lnameInput = document.forms["form"]["lname"];
+        var ageInput = document.forms["form"]["age"];
+        var userInput = document.forms["form"]["user"];
+        var passInput = document.forms["form"]["password"];
+
+        var w = fnameInput.value.trim();
+        var x = lnameInput.value.trim();
+        var y = ageInput.value;
+        var z = userInput.value.trim();
+        var a = passInput.value.trim();
+
+        // clear old errors
+        fnameInput.classList.remove("error");
+        lnameInput.classList.remove("error");
+        ageInput.classList.remove("error");
+        userInput.classList.remove("error");
+        passInput.classList.remove("error");
+
+        if (w === "") {
+          alert("first name cannot be empty");
+          fnameInput.classList.add("error");
+          return false;
+        }
+
+        if (x === "") {
+          alert("last name cannot be empty");
+          lnameInput.classList.add("error");
+          return false;
+        }
+
+        if (y === "") {
+          alert("age cannot be empty");
+          ageInput.classList.add("error");
+          return false;
+        }
+
+        if (z === "") {
+          alert("username cannot be empty");
+          userInput.classList.add("error");
+          return false;
+        }
+
+        if (a === "") {
+          alert("password cannot be empty");
+          passInput.classList.add("error");
+          return false;
+        }
+
+        alert("successfully logged in");
+        return true;
+      }
+    </script>
+  </body>
+</html>
